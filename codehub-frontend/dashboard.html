@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeHub - Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <span class="logo">⚡ CodeHub</span>
+                <nav>
+                    <button class="nav-btn active" onclick="showSection('proyectos')">Proyectos</button>
+                    <button class="nav-btn" onclick="showSection('empleados')">Empleados</button>
+                    <button class="nav-btn" onclick="showSection('clientes')">Clientes</button>
+                </nav>
+            </div>
+            <div class="header-right">
+                <span id="userInfo" class="user-info"></span>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PROYECTOS -->
+        <section id="section-proyectos" class="section active">
+            <div class="card">
+                <div class="section-header">
+                    <h2>📁 Proyectos</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-success btn-sm" id="btnNuevoProyecto">+ Nuevo Proyecto</button>
+                        <button class="btn btn-primary btn-sm" onclick="descargarPDF()">📄 PDF</button>
+                    </div>
+                </div>
+
+                <div id="formProyecto" class="form-card hidden">
+                    <h3>Registrar Proyecto</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" id="pNombre" placeholder="Nombre del proyecto" />
+                        </div>
+                        <div class="form-group">
+                            <label>Estado *</label>
+                            <select id="pEstado">
+                                <option value="">-- Seleccionar --</option>
+                                <option value="En progreso">En progreso</option>
+                                <option value="Completado">Completado</option>
+                                <option value="Pausado">Pausado</option>
+                                <option value="Cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Inicio *</label>
+                            <input type="text" id="pFechaInicio" placeholder="2025-01-01" />
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Fin *</label>
+                            <input type="text" id="pFechaFin" placeholder="2025-12-31" />
+                        </div>
+                        <div class="form-group">
+                            <label>Presupuesto *</label>
+                            <input type="number" id="pPresupuesto" placeholder="50000" />
+                        </div>
+                        <div class="form-group">
+                            <label>Cliente *</label>
+                            <select id="pCliente">
+                                <option value="">-- Seleccionar cliente --</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Descripción *</label>
+                            <input type="text" id="pDescripcion" placeholder="Descripción del proyecto" />
+                        </div>
+                    </div>
+                    <div id="msgProyecto" class="mensaje"></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="crearProyecto()">Guardar</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('formProyecto').classList.add('hidden')">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="tablaProyectos">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Nombre</th><th>Estado</th>
+                                <th>Fecha Inicio</th><th>Fecha Fin</th>
+                                <th>Presupuesto</th><th>Cliente</th>
+                                <th id="colAccionesP" class="hidden">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyProyectos">
+                            <tr><td colspan="8" class="empty-state">Cargando proyectos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- EMPLEADOS -->
+        <section id="section-empleados" class="section hidden">
+            <div class="card">
+                <div class="section-header">
+                    <h2>👤 Empleados</h2>
+                    <button class="btn btn-success btn-sm" id="btnNuevoEmpleado">+ Nuevo Empleado</button>
+                </div>
+
+                <div id="formEmpleado" class="form-card hidden">
+                    <h3>Registrar Empleado</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" id="eNombre" placeholder="Nombre completo" />
+                        </div>
+                        <div class="form-group">
+                            <label>Cargo *</label>
+                            <input type="text" id="eCargo" placeholder="Ej: Desarrollador Backend" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="eEmail" placeholder="correo@empresa.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Salario *</label>
+                            <input type="number" id="eSalario" placeholder="1500" />
+                        </div>
+                    </div>
+                    <div id="msgEmpleado" class="mensaje"></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="crearEmpleado()">Guardar</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('formEmpleado').classList.add('hidden')">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="tablaEmpleados">
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Nombre</th><th>Cargo</th>
+                                <th>Email</th><th>Salario</th>
+                                <th id="colAccionesE" class="hidden">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyEmpleados">
+                            <tr><td colspan="6" class="empty-state">Cargando empleados...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="section-clientes" class="section hidden">
+            <div class="card">
+                <div class="section-header">
+                    <h2>🏢 Clientes</h2>
+                    <button class="btn btn-success btn-sm" id="btnNuevoCliente">+ Nuevo Cliente</button>
+                </div>
+
+                <div id="formCliente" class="form-card hidden">
+                    <h3>Registrar Cliente</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" id="cNombre" placeholder="Nombre del cliente" />
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="cEmail" placeholder="correo@cliente.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="text" id="cTelefono" placeholder="0999999999" />
+                        </div>
+                        <div class="form-group">
+                            <label>Empresa *</label>
+                            <input type="text" id="cEmpresa" placeholder="Nombre de la empresa" />
+                        </div>
+                    </div>
+                    <div id="msgCliente" class="mensaje"></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="crearCliente()">Guardar</button>
+                        <button class="btn btn-secondary" onclick="document.getElementById('formCliente').classList.add('hidden')">Cancelar</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Nombre</th><th>Email</th>
+                                <th>Teléfono</th><th>Empresa</th>
+                                <th id="colAccionesC" class="hidden">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyClientes">
+                            <tr><td colspan="6" class="empty-state">Cargando clientes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal eliminar -->
+    <div id="modalEliminar" class="modal hidden">
+        <div class="modal-content">
+            <h3>⚠️ Confirmar Eliminación</h3>
+            <p id="modalMsg">¿Estás seguro de eliminar este registro?</p>
+            <div class="modal-actions">
+                <button id="btnConfirmar" class="btn btn-danger">Eliminar</button>
+                <button onclick="cerrarModal()" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal editar empleado -->
+    <div id="modalEditarEmpleado" class="modal hidden">
+        <div class="modal-content">
+            <h3 class="edit-title">✏️ Editar Empleado</h3>
+            <input type="hidden" id="editEmpId" />
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="editEmpNombre" />
+                </div>
+                <div class="form-group">
+                    <label>Cargo</label>
+                    <input type="text" id="editEmpCargo" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editEmpEmail" />
+                </div>
+                <div class="form-group">
+                    <label>Salario</label>
+                    <input type="number" id="editEmpSalario" />
+                </div>
+            </div>
+            <div id="msgEditEmp" class="mensaje"></div>
+            <div class="modal-actions">
+                <button onclick="guardarEmpleado()" class="btn btn-primary">Guardar</button>
+                <button onclick="cerrarModalEditar('modalEditarEmpleado')" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal editar cliente -->
+    <div id="modalEditarCliente" class="modal hidden">
+        <div class="modal-content">
+            <h3 class="edit-title">✏️ Editar Cliente</h3>
+            <input type="hidden" id="editCliId" />
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="editCliNombre" />
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="editCliEmail" />
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="text" id="editCliTelefono" />
+                </div>
+                <div class="form-group">
+                    <label>Empresa</label>
+                    <input type="text" id="editCliEmpresa" />
+                </div>
+            </div>
+            <div id="msgEditCli" class="mensaje"></div>
+            <div class="modal-actions">
+                <button onclick="guardarCliente()" class="btn btn-primary">Guardar</button>
+                <button onclick="cerrarModalEditar('modalEditarCliente')" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal editar proyecto -->
+    <div id="modalEditarProyecto" class="modal hidden">
+        <div class="modal-content">
+            <h3 class="edit-title">✏️ Editar Proyecto</h3>
+            <input type="hidden" id="editPryId" />
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="editPryNombre" />
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="editPryEstado">
+                        <option value="En progreso">En progreso</option>
+                        <option value="Completado">Completado</option>
+                        <option value="Pausado">Pausado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha Inicio</label>
+                    <input type="text" id="editPryFechaInicio" />
+                </div>
+                <div class="form-group">
+                    <label>Fecha Fin</label>
+                    <input type="text" id="editPryFechaFin" />
+                </div>
+                <div class="form-group">
+                    <label>Presupuesto</label>
+                    <input type="number" id="editPryPresupuesto" />
+                </div>
+                <div class="form-group full-width">
+                    <label>Descripción</label>
+                    <input type="text" id="editPryDescripcion" />
+                </div>
+            </div>
+            <div id="msgEditPry" class="mensaje"></div>
+            <div class="modal-actions">
+                <button onclick="guardarProyecto()" class="btn btn-primary">Guardar</button>
+                <button onclick="cerrarModalEditar('modalEditarProyecto')" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

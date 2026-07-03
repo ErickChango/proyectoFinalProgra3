@@ -1,6 +1,5 @@
 # Maven
-techevent-backend/target/
-techevent-backend/.mvn/wrapper/maven-wrapper.jar
+codehub-backend/target/
 
 # IntelliJ
 .idea/
@@ -14,6 +13,3 @@ techevent-backend/.mvn/wrapper/maven-wrapper.jar
 # OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
